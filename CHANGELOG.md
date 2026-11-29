@@ -4,6 +4,18 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.8] — 2026-11-30
+
+### 🇻🇳 Tiếng Việt
+- **Tự động lọc bỏ Video Hội viên trả phí & Sắp công chiếu + Thẻ thông báo thông minh:** Loại bỏ hoàn toàn các thẻ video bị khoá **Hội viên kênh (`Members-only`)**, **Mua/Thuê (`YPC`)** và **Sắp công chiếu chưa phát (`Upcoming Premiere`)** khỏi Trang chủ, Thịnh hành, Đăng ký, Tìm kiếm và Đề xuất tiếp theo để không bao giờ bị văng lỗi đỏ khi đang xem hoặc tự chuyển bài; nếu người dùng mở trực tiếp link video giới hạn, ứng dụng hiển thị hộp kính **Liquid Glass** lịch sự kèm nút **Quay lại / Bỏ qua sang video tiếp theo** (và tự động chuyển bài sau `1.8s` khi đang phát Danh sách chờ).
+- **Sửa triệt để lỗi lặp lại 1 giây & Khựng tiếng khi mạng yếu (Smart Dual-Stream Cushion Hold):** Khi mạng lag khiến luồng hình hoặc tiếng thiếu đệm (`readyState <= 2`), trình phát tự động khoá tạm dừng **cả Video lẫn Audio cùng lúc**, chờ nạp đủ `2.4 giây` đệm an toàn rồi mới phát tiếp mượt mà; đồng thời thay thế lệnh tua cứng `currentTime` bằng cơ chế bù lệch tốc độ siêu mịn `±4%` giúp loại bỏ hoàn toàn hiện tượng phát lặp lại 1 giây trước đó.
+
+### 🇬🇧 English
+- **Locked Members-Only & Unreleased Premiere Filtering + Graceful Auto-Skip:** Automatically filters out locked `Members-only`, paid/rental (`YPC`), and unstarted `Upcoming Premiere` videos across Home, Trending, Subscriptions, Search, and Watch-Next recommendations; direct links to restricted videos now show a clean Liquid Glass notice card with Back / Next buttons and automatic queue skip.
+- **Smart Dual-Stream Buffer Cushion & Zero-Rewind Audio Sync:** Eliminates the 1-second audio replay loop during network lag by synchronously holding both `<video>` and `<audio>` until a `2.4s` buffer cushion is ready and replacing hard `currentTime` seeks with imperceptible `±4%` `playbackRate` drift alignment.
+
+---
+
 ## [v1.3.7] — 2026-11-26
 
 ### 🇻🇳 Tiếng Việt
