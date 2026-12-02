@@ -4,6 +4,22 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.10] — 2026-12-02
+
+### 🇻🇳 Tiếng Việt
+- **Siêu tiết kiệm RAM (Giảm hơn 120MB bộ nhớ khi chạy):**
+  - Chuyển ảnh thu nhỏ thẻ video trên Trang chủ / Tìm kiếm / Kênh sang độ phân giải tối ưu (`mqdefault` / `<=480px`), giảm tới 10–16 lần lượng RAM texture giải mã ảnh trong `gpu-process` & `renderer`.
+  - Bật chế độ tiết kiệm bộ nhớ `MemorySaver` + giới hạn V8 heap (`192MB`) & disk cache (`50MB`) cho WebView2, tắt các dịch vụ Edge nền thừa.
+  - Chia nhỏ 2 đợt đồng bộ tài khoản YouTube (`sync_youtube_account`), giới hạn `VIDEO_CACHE` còn `8` mục, giới hạn `homeFeedCache` còn `3` tab và tự động giải phóng Working Set RAM của `rusttube.exe` khi xong việc hoặc ẩn xuống khay hệ thống.
+
+### 🇬🇧 English
+- **Memory Footprint Reduction (>120MB RAM Saved):**
+  - Switches grid card thumbnails to `mqdefault` (`<=480px`) instead of decoding `1280×720` RGBA textures per card, cutting GPU/renderer texture memory dramatically.
+  - Configures WebView2 with `MemorySaverModeAvailable`, a `192MB` V8 heap cap, `50MB` disk cache cap, and disables unused Edge background services.
+  - Splits `sync_youtube_account` into two lightweight stages, trims process working set on sync/tray-hide, and caps `VIDEO_CACHE` (8 items) and `homeFeedCache` (3 tabs).
+
+---
+
 ## [v1.3.9] — 2026-12-02
 
 ### 🇻🇳 Tiếng Việt
