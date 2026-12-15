@@ -4,6 +4,20 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.11] — 2026-12-15
+
+### 🇻🇳 Tiếng Việt
+- **Bật hệ thống ghi Log lỗi chẩn đoán trên bản Release (`RustTube.log`):** Khắc phục tình trạng tệp nhật ký `RustTube.log` luôn trống `0 byte` trên bản cài đặt chính thức bằng cách ghi nhận các cảnh báo/lỗi phát video, tải xuống và đồng bộ với giới hạn xoay vòng `512 KB` siêu nhẹ.
+- **Tự động thu gọn tệp SQLite WAL (`rusttube.db-wal`):** Bổ sung `PRAGMA wal_autocheckpoint=100` & `wal_checkpoint(TRUNCATE/PASSIVE)` khi mở app và khi ẩn xuống khay hệ thống, xử lý triệt để tình trạng tệp `-wal` phình `4.1 MB` không thu hồi.
+- **Sửa lỗi vặt hệ thống:** Thêm cờ ẩn cửa sổ `CREATE_NO_WINDOW` khi kiểm tra `ffmpeg` trong trình tải xuống (hết nháy CMD), chuẩn hoá đường dẫn đầu ra và loại bỏ hoàn toàn `.unwrap()` trên đường dẫn cookie trong `auth.rs`.
+
+### 🇬🇧 English
+- **Release Diagnostics Logging (`RustTube.log`):** Enables lightweight `Warn`-level rotating file logging (`512 KB` max) in release builds so playback, download, and sync errors are properly recorded instead of leaving a `0`-byte log file.
+- **SQLite WAL Auto-Checkpoint & Shrink:** Runs `wal_autocheckpoint=100` and `wal_checkpoint(TRUNCATE/PASSIVE)` on startup and tray-hide to prevent `rusttube.db-wal` bloat.
+- **Stability & Windows Polish:** Adds `CREATE_NO_WINDOW` to `ffmpeg` probe in `download.rs`, normalizes download output paths, and removes `.unwrap()` on cookie paths in `auth.rs`.
+
+---
+
 ## [v1.3.10] — 2026-12-02
 
 ### 🇻🇳 Tiếng Việt
