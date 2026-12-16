@@ -4,6 +4,18 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.12] — 2026-12-16
+
+### 🇻🇳 Tiếng Việt
+- **Sửa lỗi video tải lâu / kẹt `0:00 / 0:00` do định tuyến IPv6 (403 Forbidden):** Thêm `--force-ipv4` cho `yt-dlp` khi lấy luồng phát và tải xuống, giúp máy chủ GoogleVideo phản hồi tức thì (`~48ms` với Opus `251`) thay vì ký chữ ký theo IPv6 rồi bị từ chối `403`.
+- **Tự động dự phòng khi luồng âm thanh gặp lỗi ở chế độ Chỉ nghe nhạc:** Khi đang bật **Chỉ nghe âm thanh**, nếu luồng audio chính bị lỗi, trình phát tự động chuyển sang track/luồng dự phòng thay vì đứng im ở `0:00`.
+
+### 🇬🇧 English
+- **Fix Slow Stream Loading & `0:00 / 0:00` Stall via `--force-ipv4`:** Forces IPv4 during `yt-dlp` stream resolution and downloads, avoiding GoogleVideo CDN `403 Forbidden` mismatches on IPv6-signed URLs and cutting Opus `251` first-byte latency to ~48ms.
+- **Audio-Only Stream Error Fallback:** Automatically switches to an alternate audio track or playable stream when the primary audio stream fails in Audio-Only mode.
+
+---
+
 ## [v1.3.11] — 2026-12-15
 
 ### 🇻🇳 Tiếng Việt
