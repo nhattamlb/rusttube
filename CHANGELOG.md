@@ -4,6 +4,16 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.13] — 2026-12-16
+
+### 🇻🇳 Tiếng Việt
+- **Sửa triệt để lỗi `Permission denied: 'C:\WINDOWS\system32\tmp*.tmp'`:** Đặt thư mục làm việc an toàn (`TEMP`) ngay khi khởi động `RustTube` và gắn `--no-cache-dir` + `.current_dir(temp_dir())` cho mọi tiến trình `yt-dlp` (phát video, tải xuống, tìm kiếm, đồng bộ cookie & tự cập nhật), ngăn chặn hoàn toàn việc `yt-dlp` kế thừa `C:\Windows\System32` khi app được gọi từ link ngoài hoặc khởi động cùng Windows.
+
+### 🇬🇧 English
+- **Fix `Permission denied: 'C:\WINDOWS\system32\tmp*.tmp'`:** Sets a safe working directory (`TEMP`) on startup and applies `.current_dir(temp_dir())` + `--no-cache-dir` across all `yt-dlp` invocations so Windows System32 inheritance never blocks stream extraction or downloads.
+
+---
+
 ## [v1.3.12] — 2026-12-16
 
 ### 🇻🇳 Tiếng Việt
