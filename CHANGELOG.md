@@ -4,6 +4,20 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.16] — 2026-12-17
+
+### 🇻🇳 Tiếng Việt
+- **Sửa dứt điểm lỗi đứng hình quay vòng spinner vô tận giữa video:**
+  - Loại bỏ hoàn toàn cơ chế tự gọi `.pause()` lên chính luồng đang thiếu đệm (nguyên nhân khiến Chromium ngừng tải dữ liệu mạng và kẹt vòng lặp 5 giây vô tận); chuyển sang cơ chế **đồng bộ bất đối xứng (Asymmetric Companion Hold)** chỉ tạm giữ luồng đi kèm để luồng thiếu đệm luôn tải hết tốc lực và không còn bị lặp lại 1 giây âm thanh.
+  - Bổ sung bộ **Tự Hồi Phục 3 Tầng (Dead-Socket Auto-Recovery)** sau `7 giây` đứng hình: (1) tự kết nối lại socket HTTP/2 ngay đúng giây đang xem, (2) tự hạ/đổi codec sang `H.264` hoặc `M4A AAC 140`, (3) tự gọi backend cấp lại link `googlevideo.com` mới tinh (`forceRefresh`) mà không làm mất mốc thời gian của bạn.
+
+### 🇬🇧 English
+- **Eliminate Infinite Mid-Video Spinner Deadlock & Add 3-Stage Auto-Recovery:**
+  - Replaces dual-pause holding with Asymmetric Companion-Only Sync so starved `<video>`/`<audio>` elements are never paused while fetching from the network (keeping zero-rewind A/V sync without throttling Chromium).
+  - Adds a 3-stage dead-socket/expired-URL watchdog after 7s of stalled playback: soft Range reconnect at exact timestamp -> automatic codec/M4A fallback -> silent backend signed-URL refresh (`forceRefresh`).
+
+---
+
 ## [v1.3.15] — 2026-12-17
 
 ### 🇻🇳 Tiếng Việt
