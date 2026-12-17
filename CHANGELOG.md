@@ -4,6 +4,22 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.17] — 2026-12-17
+
+### 🇻🇳 Tiếng Việt
+- **Sửa triệt để lỗi treo mạng / quay vòng vô tận khi bật Cloudflare 1.1.1.1 (WARP) hoặc chuyển đổi VPN:**
+  - **Nhận diện tự động Cloudflare 1.1.1.1 / WARP (<0.1ms, không gửi gói tin):** Tự động ưu tiên định tuyến IPv6 riêng của từng phiên WARP (`2606:4700::/32`) khi giải mã `yt-dlp`, tránh tường chặn bot của YouTube trên IPv4 dùng chung (`104.28.x.x`) và loại bỏ độ trễ chuyển hướng `302` trên WebView2; đồng thời tự động chuyển dự phòng IPv6 nếu IPv4 trên VPN khác gặp chặn bot hoặc quá hạn.
+  - **Hết treo vĩnh viễn tiến trình con `yt-dlp`:** Chuyển toàn bộ lõi gọi `yt-dlp` sang `tokio::process` bất đồng bộ có hạn chờ cứng (`--socket-timeout 8`, timeout 15–18s), đọc song song `stdout`/`stderr` chống nghẽn pipe và chủ động thu hồi tiến trình con + tệp cookie tạm ngay khi hết hạn.
+  - **Tự làm mới kết nối tức thì khi gạt bật/tắt 1.1.1.1 giữa chừng:** Thay `HTTP_CLIENT` tĩnh bằng pool tự làm mới theo giao diện mạng (`connect_timeout 5s`, `pool_idle_timeout 20s`, tự thử lại 1 lần trên socket sạch khi gặp lỗi truyền tải), tự động xóa cache luồng cũ theo IP trước khi bật VPN, giới hạn tối đa 4 kết nối song song khi kiểm tra thông báo kênh, và tự cấp lại link phát ngay đúng giây đang xem mà không cần tắt mở lại app.
+
+### 🇬🇧 English
+- **Full Cloudflare 1.1.1.1 (WARP) & VPN Switch Resilience:**
+  - **Zero-Packet WARP / Route Detection:** Automatically prefers WARP's dedicated per-session IPv6 (`2606:4700::/32`) for `yt-dlp` to bypass YouTube's bot wall on shared WARP IPv4 egress and eliminate WebView2 `302` redirects, with automatic IPv6 failover on bot-check/timeout errors.
+  - **Bounded Async `yt-dlp` Execution with Explicit Child Cleanup:** Replaces blocking `Command::output()` with async `tokio::process` + `--socket-timeout 8` + 15–18s hard deadlines, concurrent pipe draining, guaranteed `start_kill()` + `wait()` reaping, and per-invocation disposable cookie cleanup.
+  - **Instant Hot-Recovery on Mid-Session VPN/WARP Toggle:** Replaces static `OnceLock` HTTP client with a route-aware resettable `Client` pool (`connect_timeout 5s`, automatic single retry on transport errors), flushes stale IP-bound stream/region caches, caps background RSS concurrency to 4, and emits `network-changed` so active playback silently re-signs URLs at the exact current second.
+
+---
+
 ## [v1.3.16] — 2026-12-17
 
 ### 🇻🇳 Tiếng Việt
