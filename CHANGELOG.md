@@ -4,6 +4,24 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.15] — 2026-12-17
+
+### 🇻🇳 Tiếng Việt
+- **Sửa triệt để lỗi kẹt `0:00 / 0:00` không chịu phát (đặc biệt ở chế độ Chỉ nghe âm thanh):**
+  - Gỡ bỏ deadlock khởi động trong `enterNetworkBufferHold()` (không còn tự gọi `.pause()` ngay lúc `readyState === 0` khi luồng vừa bắt đầu nạp, đồng thời thêm mốc thoát kẹt tối đa `5 giây`).
+  - Khôi phục cờ `--autoplay-policy=no-user-gesture-required` cho WebView2 (và gỡ `MemorySaverModeAvailable` gây bóp bộ đệm âm thanh/video), giúp video tự động phát ngay kể cả khi giải mã mất hơn 5 giây.
+  - Dời lệnh tua tiếp mốc đang xem dở (`resumeFrom`) sang sau `onLoadedMetadata`, hiển thị ngay tổng thời lượng thực của video và bổ sung cơ chế tự chuyển sang luồng dự phòng M4A AAC `140` (hoặc `H.264`) nếu luồng chính chậm quá `8 giây`.
+- **Tăng tốc độ mở video nhanh gần gấp đôi (~3.5s):** Ưu tiên giải mã `visionos;player_skip=js` bỏ qua bước tải 2.5 MB `base.js` ở lượt đầu, vẫn giữ đủ 1080p/4K, Opus `251`, AAC `140`, chương video và phụ đề.
+
+### 🇬🇧 English
+- **Fix Permanent `0:00 / 0:00` Playback Deadlock (Especially in Audio-Only Mode):**
+  - Guards `enterNetworkBufferHold()` so it never pauses `<audio>`/`<video>` at `readyState === 0` before initial playback begins, and adds a 5-second escape hatch on mid-stream holds.
+  - Restores `--autoplay-policy=no-user-gesture-required` in WebView2 `additionalBrowserArgs` and removes `MemorySaverModeAvailable` media throttling.
+  - Defers initial audio resume seeks until `onLoadedMetadata`, displays `initialDuration` immediately, and adds an 8-second stall watchdog that falls back to fast-seek M4A AAC (`140`) or `H.264`.
+- **Nearly 2x Faster Stream Resolution:** Uses `visionos;player_skip=js` on the primary pass (~3.5s) while keeping full HD/4K, Opus `251`, AAC `140`, chapters, and captions.
+
+---
+
 ## [v1.3.14] — 2026-12-17
 
 ### 🇻🇳 Tiếng Việt
