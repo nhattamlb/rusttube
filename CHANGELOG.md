@@ -4,6 +4,24 @@ All notable changes to **RustTube** (Windows 11 64-bit Edition) are documented i
 
 ---
 
+## [v1.3.14] — 2026-12-17
+
+### 🇻🇳 Tiếng Việt
+- **Tích hợp AI Tự Động Sửa Lỗi (FreeLLM Auto-Doctor • Key ẩn an toàn • 0 MB RAM nền):**
+  - Tự động liên kết ẩn với **FreeLLMAPI** trên máy kèm cơ chế **mã hoá XOR lúc biên dịch** (tuyệt đối không lưu key dạng chữ trong `.exe` hay GitHub).
+  - Khi mở video gặp lỗi kỹ thuật, AI Auto-Doctor tự động phân tích lỗi (đã che sạch thông tin cá nhân) và điều khiển bộ công tắc sửa lỗi an toàn: dọn thư mục tạm & cache, cập nhật nóng `yt-dlp`, tự chuyển `player_client` (`ios`, `tv_simply`, `android_vr`, `web_safari`), tự đổi định tuyến `IPv4/IPv6`, hoặc bỏ qua cookie bị kẹt — rồi **tự động phát lại ngay lập tức**. Nếu FreeLLMAPI đang tắt hoặc mất mạng, tầng tự phục hồi Offline vẫn tự chạy dự phòng.
+  - Bổ sung nút **`🤖 AI Tự sửa lỗi & Phát lại`** ngay trên màn hình báo lỗi xem video và bảng điều khiển **FreeLLM Auto-Doctor** (kiểm tra kết nối, quét log tự sửa, đặt lại cấu hình) trong Cài đặt.
+- **Khoá cứng Sandbox Temp riêng cho `yt-dlp` (`%APPDATA%\rusttube\tmp`) & Bản sao Cookie tạm:** Ép biến môi trường `TEMP`/`TMP`/`TMPDIR` của `yt-dlp` vào thư mục riêng của ứng dụng và dùng bản sao `cookies_work.txt` khi đọc, triệt tiêu 100% nguy cơ lỗi `Permission denied` ở `C:\Windows\System32` trên mọi máy Windows.
+
+### 🇬🇧 English
+- **Embedded AI Auto-Doctor (FreeLLMAPI Integration • Hidden Key • 0 MB Idle RAM):**
+  - Connects automatically to local **FreeLLMAPI** with a compile-time XOR-obfuscated fallback key (zero plain-text key in `.exe` or Git).
+  - On playback extraction failure, automatically diagnoses sanitized errors via AI (with built-in offline heuristic fallback), applies safe whitelisted remediation actions (temp/cache cleanup, live `yt-dlp` update, dynamic `player_client` switching, IPv4/IPv6 toggle, broken-cookie bypass), and immediately retries playback.
+  - Adds a 1-click **`AI Tự sửa lỗi & Phát lại`** button on the Watch error card and a dedicated **FreeLLM Auto-Doctor** control panel in Settings.
+- **Isolated `yt-dlp` Sandbox Temp & Disposable Cookie Copy:** Routes `TEMP`/`TMP`/`TMPDIR` into `%APPDATA%\rusttube\tmp` and uses a temporary copy for `--cookies`, permanently eliminating Windows System32 `Permission denied` failures.
+
+---
+
 ## [v1.3.13] — 2026-12-16
 
 ### 🇻🇳 Tiếng Việt
